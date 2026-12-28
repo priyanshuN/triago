@@ -8,7 +8,7 @@ This project follows [semantic versioning](https://semver.org/spec/v2.0.0.html).
 Before 1.0 the card format, the HTTP API and the MCP tool shapes may still
 change; when they do, it will be a minor bump and it will be said here.
 
-## Unreleased
+## [0.4.1] — 2026-12-28
 
 **Fixed**
 
@@ -33,6 +33,18 @@ change; when they do, it will be a minor bump and it will be said here.
   which is POSIX shell syntax and a syntax error under cmd.exe, so the suite
   could not start on the one platform whose bug this release fixes. The variable
   moved to `test/preload.mjs`, loaded via `--import`.
+
+- **The documented `npx` one-liner now works.** `npx @triago/cli@latest demo`
+  has never run for anyone, because npx cannot tell which of this package's two
+  commands to start. The docs now give
+  `npx -y --package=@triago/cli@latest triago demo`, and a test checks every npx
+  line in them against the commands the package ships.
+
+**Changed**
+
+- **Dependencies updated for security fixes.** The minimum versions of `hono`,
+  `@hono/node-server` and `zod` are higher, and the lockfile moves `hono` to
+  4.13.28 along with patched transitive packages.
 
 **Added**
 
@@ -292,6 +304,8 @@ name `triago` for anybody — it is too close to an existing package called
 Tagged but never published; npm rejected the unscoped name. No 0.1.0 exists on
 the registry.
 
+[0.4.1]: https://github.com/priyanshuN/triago/releases/tag/v0.4.1
+[0.4.0]: https://github.com/priyanshuN/triago/releases/tag/v0.4.0
 [0.3.2]: https://github.com/priyanshuN/triago/releases/tag/v0.3.2
 [0.3.1]: https://github.com/priyanshuN/triago/releases/tag/v0.3.1
 [0.3.0]: https://github.com/priyanshuN/triago/releases/tag/v0.3.0
